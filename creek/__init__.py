@@ -11,6 +11,7 @@ Main entry points:
 - ``InfiniteSeq, IndexedBuffer``: list-like views of unbounded streams (``creek.infinite_sequence``)
 - ``BufferStats, Segmenter``: rolling-window statistics and segmentation (``creek.tools``)
 - ``dynamically_index, filter_and_index_stream``: indexing streams (``creek.tools``)
+- ``fixed_step_chunker, simple_chunker, chunk_indices``: fixed-size, fixed-step chunks (``creek.chunking``)
 
 >>> from creek import Creek
 >>> class Doubler(Creek):
@@ -21,6 +22,7 @@ Main entry points:
 """
 
 from creek.base import Creek
+from creek.chunking import fixed_step_chunker, simple_chunker, chunk_indices
 
 from creek.infinite_sequence import InfiniteSeq, IndexedBuffer
 from creek.tools import (
