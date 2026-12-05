@@ -62,9 +62,9 @@ def test_it_is_lazy_over_an_infinite_stream():
         dict(chk_size=True),
     ],
 )
-def test_bad_arguments_raise_value_error_even_before_iteration(kwargs):
+def test_bad_arguments_raise_value_error_at_the_call(kwargs):
     with pytest.raises(ValueError):
-        list(fixed_step_chunker(range(5), **kwargs))
+        fixed_step_chunker(range(5), **kwargs)  # not on the first next()
 
 
 def test_simple_chunker():
@@ -86,3 +86,19 @@ def test_chunk_indices_agree_with_the_chunker():
     data = list(range(n))
     spans = list(chunk_indices(size, step, 0, n))
     assert [data[b:t] for b, t in spans] == list(fixed_step_chunker(data, size, step))
+
+
+def test_chunk_indices_infinite_and_float_bounds():
+    inf = float("inf")
+    assert list(itertools.islice(chunk_indices(2, end_idx=inf), 2)) == [(0, 2), (2, 4)]
+    assert list(chunk_indices(2, end_idx=9.0)) == list(chunk_indices(2, end_idx=9))
+    with pytest.raises(ValueError, match="end_idx"):
+        chunk_indices(2, end_idx=9.5)
+
+
+def test_numpy_integers_are_accepted():
+    np = pytest.importorskip("numpy")
+    chunks = fixed_step_chunker(range(6), np.int64(3), np.int64(3))
+    assert list(chunks) == [[0, 1, 2], [3, 4, 5]]
+    assert list(chunk_indices(np.int64(2), end_idx=np.int64(4))) == [(0, 2), (2, 4)]
+    assert list(simple_chunker(range(4), np.int64(2))) == [(0, 1), (2, 3)]

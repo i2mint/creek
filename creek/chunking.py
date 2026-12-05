@@ -14,35 +14,48 @@
 [(0, 3), (2, 5), (4, 7)]
 """
 
+import operator
 from itertools import count, islice
 from typing import Iterable, Iterator, Optional
 
 inf = float("inf")
 
 
+def _as_int(value, name: str) -> int:
+    """``value`` as a plain int: ints and numpy integers, and integral floats (``9.0``)."""
+    if isinstance(value, bool):
+        raise ValueError(f"{name} should be an integer, got {value!r}")
+    try:
+        return operator.index(value)
+    except TypeError:
+        if isinstance(value, float) and value.is_integer():
+            return int(value)
+        raise ValueError(f"{name} should be an integer, got {value!r}") from None
+
+
 def _check_positive_int(value, name: str) -> int:
-    if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
+    value = _as_int(value, name)
+    if value <= 0:
         raise ValueError(f"{name} should be a positive integer, got {value!r}")
     return value
 
 
 def _check_chunking_args(chk_size, chk_step, start_at, stop_at):
-    """Validate and normalize ``(chk_step, start_at, stop_at)``; ``stop_at=inf`` is None."""
-    _check_positive_int(chk_size, "chk_size")
+    """Validate ``(chk_size, chk_step, start_at, stop_at)``; ``stop_at=inf`` is None."""
+    chk_size = _check_positive_int(chk_size, "chk_size")
     chk_step = (
         chk_size if chk_step is None else _check_positive_int(chk_step, "chk_step")
     )
-    start_at = 0 if start_at is None else start_at
-    if not isinstance(start_at, int) or start_at < 0:
+    start_at = 0 if start_at is None else _as_int(start_at, "start_at")
+    if start_at < 0:
         raise ValueError(f"start_at should be a non negative integer, got {start_at!r}")
-    if stop_at == inf:
+    if stop_at is not None and stop_at == inf:
         stop_at = None
     if stop_at is not None:
-        if not isinstance(stop_at, int):
-            raise ValueError(f"stop_at should be an integer, got {stop_at!r}")
+        stop_at = _as_int(stop_at, "stop_at")
         if stop_at <= start_at:
             raise ValueError("stop_at should be larger than start_at")
-    return chk_step, start_at, stop_at
+    return chk_size, chk_step, start_at, stop_at
 
 
 def simple_chunker(a: Iterable, chk_size: int) -> Iterator[tuple]:
@@ -54,7 +67,7 @@ def simple_chunker(a: Iterable, chk_size: int) -> Iterator[tuple]:
     >>> list(partial(simple_chunker, chk_size=2)(range(5)))
     [(0, 1), (2, 3)]
     """
-    _check_positive_int(chk_size, "chk_size")
+    chk_size = _check_positive_int(chk_size, "chk_size")
     return zip(*([iter(a)] * chk_size))
 
 
@@ -102,20 +115,24 @@ def fixed_step_chunker(
     >>> list(fixed_step_chunker(range(5), 8, return_tail=True))
     [[0, 1, 2, 3, 4]]
     """
-    chk_step, start_at, stop_at = _check_chunking_args(
+    chk_size, chk_step, start_at, stop_at = _check_chunking_args(
         chk_size, chk_step, start_at, stop_at
     )
-    it = (
-        iter(it) if start_at == 0 and stop_at is None else islice(it, start_at, stop_at)
-    )
-    it = iter(it)
+    if start_at != 0 or stop_at is not None:
+        it = islice(it, start_at, stop_at)
+    return _chunks(iter(it), chk_size, chk_step, return_tail)
 
+
+def _chunks(it, chk_size: int, chk_step: int, return_tail: bool) -> Iterator[list]:
+    """The windows of the (already sliced) iterator ``it``: see fixed_step_chunker."""
+    if chk_step == chk_size and not return_tail:
+        yield from map(list, zip(*([it] * chk_size)))
+        return
     if chk_step == chk_size:
-        while True:
-            chk = list(islice(it, chk_size))
-            if len(chk) < chk_size:
-                break
+        chk = list(islice(it, chk_size))
+        while len(chk) == chk_size:
             yield chk
+            chk = list(islice(it, chk_size))
     elif chk_step < chk_size:
         chk = list(islice(it, chk_size))
         while len(chk) == chk_size:
@@ -153,12 +170,14 @@ def chunk_indices(
     >>> list(chunk_indices(5, end_idx=3))  # not even one whole chunk fits
     []
     """
-    _check_positive_int(chk_size, "chk_size")
+    chk_size = _check_positive_int(chk_size, "chk_size")
     chk_step = (
         chk_size if chk_step is None else _check_positive_int(chk_step, "chk_step")
     )
+    start_idx = _as_int(start_idx, "start_idx")
     bounds = zip(count(start_idx, chk_step), count(start_idx + chk_size, chk_step))
-    if end_idx is None:
+    if end_idx is None or end_idx == inf:
         return bounds
+    end_idx = _as_int(end_idx, "end_idx")
     n_chunks = max(0, (end_idx - start_idx - chk_size) // chk_step + 1)
     return islice(bounds, n_chunks)
