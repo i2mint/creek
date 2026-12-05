@@ -109,6 +109,17 @@ Recipes:
 - `post_iter`: `itertools.chain.from_iterable` to flatten a chunked/segmented stream
 - `post_iter`: `functools.partial(filter, condition)` to filter the yielded objects
 
+## Chunking
+
+`creek.chunking` has the shared fixed-size, fixed-step chunkers: `fixed_step_chunker(it, chk_size, chk_step=None, start_at=None, stop_at=None, return_tail=False)` (sliding windows over any iterable, lazily), `simple_chunker(a, chk_size)` (non-overlapping tuples) and `chunk_indices(chk_size, chk_step, start_idx, end_idx)` (the `(bt, tt)` bounds of those chunks).
+
+```python
+>>> from creek import fixed_step_chunker
+>>> list(fixed_step_chunker(range(7), 3, 2))
+[[0, 1, 2], [2, 3, 4], [4, 5, 6]]
+
+```
+
 ## Beyond Creek
 
 - `InfiniteSeq` and `IndexedBuffer` (`creek.infinite_sequence`): list-like `s[i:j]` access to an unbounded stream, through a bounded buffer.

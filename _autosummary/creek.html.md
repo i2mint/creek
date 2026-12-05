@@ -13,6 +13,7 @@ Main entry points:
 - `InfiniteSeq, IndexedBuffer`: list-like views of unbounded streams (`creek.infinite_sequence`)
 - `BufferStats, Segmenter`: rolling-window statistics and segmentation (`creek.tools`)
 - `dynamically_index, filter_and_index_stream`: indexing streams (`creek.tools`)
+- `fixed_step_chunker, simple_chunker, chunk_indices`: fixed-size, fixed-step chunks (`creek.chunking`)
 
 ```pycon
 >>> from creek import Creek
@@ -28,6 +29,7 @@ Main entry points:
 | [`automatas`](creek.automatas.html.md#module-creek.automatas)                 | Automatas (finite state machines): step a state through a stream of symbols.   |
 |---------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
 | [`base`](creek.base.html.md#module-creek.base)                           | The `Creek` base class: a layer-able wrapper around a stream.                  |
+| [`chunking`](creek.chunking.html.md#module-creek.chunking)                   | Fixed-size, fixed-step chunks of a stream: the shared chunkers.                |
 | [`infinite_sequence`](creek.infinite_sequence.html.md#module-creek.infinite_sequence) | List-like read access to an unbounded stream, through a bounded buffer.        |
 | [`labeling`](creek.labeling.html.md#module-creek.labeling)                   | Tools to label/annotate stream elements                                        |
 | [`multi_streams`](creek.multi_streams.html.md#module-creek.multi_streams)         | Merge several sorted streams into one stream of `(stream_id, item)` pairs.     |

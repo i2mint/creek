@@ -12,6 +12,7 @@
 
    automatas
    base
+   chunking
    infinite_sequence
    labeling
    multi_streams

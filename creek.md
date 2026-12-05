@@ -1,4 +1,4 @@
-> built 2026-11-22 22:08 UTC from 2e4c47e (master) · creek 0.1.38. Details: build_info.json
+> built 2026-12-05 23:31 UTC from 82fc1b6 (master) · creek 0.1.38. Details: build_info.json
 
 # index.html.md
 
@@ -112,6 +112,17 @@ Recipes:
 - `pre_iter`: `functools.partial(filter, condition)` to filter before `data_to_obj`
 - `post_iter`: `itertools.chain.from_iterable` to flatten a chunked/segmented stream
 - `post_iter`: `functools.partial(filter, condition)` to filter the yielded objects
+
+## Chunking
+
+`creek.chunking` has the shared fixed-size, fixed-step chunkers: `fixed_step_chunker(it, chk_size, chk_step=None, start_at=None, stop_at=None, return_tail=False)` (sliding windows over any iterable, lazily), `simple_chunker(a, chk_size)` (non-overlapping tuples) and `chunk_indices(chk_size, chk_step, start_idx, end_idx)` (the `(bt, tt)` bounds of those chunks).
+
+```python
+>>> from creek import fixed_step_chunker
+>>> list(fixed_step_chunker(range(7), 3, 2))
+[[0, 1, 2], [2, 3, 4], [4, 5, 6]]
+
+```
 
 ## Beyond Creek
 
@@ -373,6 +384,119 @@ Return `x` unchanged.
 Wrap `obj` in `cls`: a subclass wrapping instances at construction if `obj` is a class, else `cls(obj)`.
 
 
+# _autosummary/creek.chunking.html.md
+
+# creek.chunking
+
+Fixed-size, fixed-step chunks of a stream: the shared chunkers.
+
+- `fixed_step_chunker`: sliding windows of `chk_size` items every `chk_step` items
+  of an iterable, with `start_at` / `stop_at` like slice indices and optional tail
+  chunks.
+- `simple_chunker`: non-overlapping chunks of `chk_size` (the fast special case).
+- `chunk_indices`: the `(bt, tt)` bounds of those chunks, without any data.
+
+```pycon
+>>> list(fixed_step_chunker(range(7), 3))
+[[0, 1, 2], [3, 4, 5]]
+>>> list(fixed_step_chunker(range(7), 3, 2))
+[[0, 1, 2], [2, 3, 4], [4, 5, 6]]
+>>> list(chunk_indices(3, 2, end_idx=7))
+[(0, 3), (2, 5), (4, 7)]
+```
+
+### Functions
+
+| [`chunk_indices`](_autosummary/creek.chunking.html.md#creek.chunking.chunk_indices)(chk_size[, chk_step, ...])          | The `(bt, tt)` bounds of fixed-size, fixed-step chunks (`tt` excluded).            |
+|----------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
+| [`fixed_step_chunker`](_autosummary/creek.chunking.html.md#creek.chunking.fixed_step_chunker)(it, chk_size[, chk_step, ...]) | Windows (lists) of `chk_size` items taken every `chk_step` items of `it`.          |
+| [`simple_chunker`](_autosummary/creek.chunking.html.md#creek.chunking.simple_chunker)(a, chk_size)                       | Fixed-size, non-overlapping chunks (tuples) of `a`; an incomplete tail is dropped. |
+
+### creek.chunking.chunk_indices(chk_size, chk_step=None, start_idx=0, end_idx=None)
+
+The `(bt, tt)` bounds of fixed-size, fixed-step chunks (`tt` excluded).
+
+With `end_idx` only the chunks that end at or before it are given; without, the
+sequence is infinite.
+
+```pycon
+>>> it = chunk_indices(5)
+>>> next(it), next(it)
+((0, 5), (5, 10))
+>>> list(chunk_indices(chk_size=5, chk_step=3, start_idx=0, end_idx=15))
+[(0, 5), (3, 8), (6, 11), (9, 14)]
+>>> list(chunk_indices(5, end_idx=3))  # not even one whole chunk fits
+[]
+```
+
+* **Return type:**
+  [`Iterator`](https://docs.python.org/3/library/typing.html#typing.Iterator)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)]
+
+### creek.chunking.fixed_step_chunker(it, chk_size, chk_step=None, start_at=None, stop_at=None, return_tail=False)
+
+Windows (lists) of `chk_size` items taken every `chk_step` items of `it`.
+
+* **Parameters:**
+  * **it** ([`Iterable`](https://docs.python.org/3/library/typing.html#typing.Iterable)) – Any iterable (an iterator is consumed once, lazily).
+  * **chk_size** ([`int`](https://docs.python.org/3/builtins/functions.html#int)) – Length of the chunks.
+  * **chk_step** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`int`](https://docs.python.org/3/builtins/functions.html#int)]) – Distance between the starts of consecutive chunks (default
+    `chk_size`: no overlap, no gap). Smaller than `chk_size` overlaps; larger
+    leaves gaps.
+  * **start_at** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`int`](https://docs.python.org/3/builtins/functions.html#int)]) – Index of the first item used (inclusive, like a slice).
+  * **stop_at** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`int`](https://docs.python.org/3/builtins/functions.html#int)]) – Index at which to stop (exclusive; `None` or `inf`: the end).
+  * **return_tail** ([`bool`](https://docs.python.org/3/builtins/functions.html#bool)) – Also yield the incomplete chunks that start inside the data
+    (shorter than `chk_size`), instead of dropping them.
+* **Return type:**
+  [`Iterator`](https://docs.python.org/3/library/typing.html#typing.Iterator)[[`list`](https://docs.python.org/3/builtins/stdtypes.html#list)]
+
+```pycon
+>>> list(fixed_step_chunker(range(1, 17), 3, 1, start_at=2, stop_at=5))
+[[3, 4, 5]]
+>>> list(fixed_step_chunker(range(1, 17), 3, 1, start_at=2, stop_at=5, return_tail=True))
+[[3, 4, 5], [4, 5], [5]]
+```
+
+No overlap (`chk_step == chk_size`), honouring `start_at` and `stop_at`:
+
+```pycon
+>>> list(fixed_step_chunker(range(1, 17), 3, start_at=1, stop_at=7))
+[[2, 3, 4], [5, 6, 7]]
+```
+
+A gap (`chk_step > chk_size`), with and without the tail:
+
+```pycon
+>>> list(fixed_step_chunker(range(1, 19), 3, 4))
+[[1, 2, 3], [5, 6, 7], [9, 10, 11], [13, 14, 15]]
+>>> list(fixed_step_chunker(range(1, 19), 3, 4, return_tail=True))
+[[1, 2, 3], [5, 6, 7], [9, 10, 11], [13, 14, 15], [17, 18]]
+```
+
+More chunk than data:
+
+```pycon
+>>> list(fixed_step_chunker(range(5), 8))
+[]
+>>> list(fixed_step_chunker(range(5), 8, return_tail=True))
+[[0, 1, 2, 3, 4]]
+```
+
+### creek.chunking.simple_chunker(a, chk_size)
+
+Fixed-size, non-overlapping chunks (tuples) of `a`; an incomplete tail is dropped.
+
+```pycon
+>>> list(simple_chunker(range(7), 3))
+[(0, 1, 2), (3, 4, 5)]
+>>> from functools import partial
+>>> list(partial(simple_chunker, chk_size=2)(range(5)))
+[(0, 1), (2, 3)]
+```
+
+* **Return type:**
+  [`Iterator`](https://docs.python.org/3/library/typing.html#typing.Iterator)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)]
+
+
 # _autosummary/creek.html.md
 
 # creek
@@ -390,6 +514,7 @@ Main entry points:
 - `InfiniteSeq, IndexedBuffer`: list-like views of unbounded streams (`creek.infinite_sequence`)
 - `BufferStats, Segmenter`: rolling-window statistics and segmentation (`creek.tools`)
 - `dynamically_index, filter_and_index_stream`: indexing streams (`creek.tools`)
+- `fixed_step_chunker, simple_chunker, chunk_indices`: fixed-size, fixed-step chunks (`creek.chunking`)
 
 ```pycon
 >>> from creek import Creek
@@ -405,6 +530,7 @@ Main entry points:
 | [`automatas`](_autosummary/creek.automatas.html.md#module-creek.automatas)                 | Automatas (finite state machines): step a state through a stream of symbols.   |
 |---------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
 | [`base`](_autosummary/creek.base.html.md#module-creek.base)                           | The `Creek` base class: a layer-able wrapper around a stream.                  |
+| [`chunking`](_autosummary/creek.chunking.html.md#module-creek.chunking)                   | Fixed-size, fixed-step chunks of a stream: the shared chunkers.                |
 | [`infinite_sequence`](_autosummary/creek.infinite_sequence.html.md#module-creek.infinite_sequence) | List-like read access to an unbounded stream, through a bounded buffer.        |
 | [`labeling`](_autosummary/creek.labeling.html.md#module-creek.labeling)                   | Tools to label/annotate stream elements                                        |
 | [`multi_streams`](_autosummary/creek.multi_streams.html.md#module-creek.multi_streams)         | Merge several sorted streams into one stream of `(stream_id, item)` pairs.     |
@@ -2386,7 +2512,7 @@ You can use sentinels too
 
 # About this build
 
-This documentation was built on **2026-11-22 22:08 UTC** from commit <a href="https://github.com/i2mint/creek/commit/2e4c47e5861e216c698fc6ea992409e4a70e02fb"><code>2e4c47e</code></a> on branch <code>master</code>, for **creek 0.1.38** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-05 23:31 UTC** from commit <a href="https://github.com/i2mint/creek/commit/82fc1b6502db3b56a4f0ca2d69df07bb6a407eb4"><code>82fc1b6</code></a> on branch <code>master</code>, for **creek 0.1.38** (from <code>pyproject.toml</code>).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -2395,7 +2521,7 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                                                                                                                                     |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/i2mint/creek/commit/2e4c47e5861e216c698fc6ea992409e4a70e02fb"><code>2e4c47e5861e216c698fc6ea992409e4a70e02fb</code></a> |
+| Commit              | <a href="https://github.com/i2mint/creek/commit/82fc1b6502db3b56a4f0ca2d69df07bb6a407eb4"><code>82fc1b6502db3b56a4f0ca2d69df07bb6a407eb4</code></a> |
 | Branch              | <code>master</code>                                                                                                                                 |
 | Tags at this commit | none                                                                                                                                                |
 | Working tree        | clean                                                                                                                                               |
@@ -2406,15 +2532,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>i2mint/creek</code>                                                                  |
-| Run          | <a href="https://github.com/i2mint/creek/actions/runs/45075889291">45075889291</a>         |
+| Run          | <a href="https://github.com/i2mint/creek/actions/runs/47582708858">47582708858</a>         |
 | Ref          | <code>refs/heads/master</code>                                                             |
-| Event commit | <code>2e4c47e5861e216c698fc6ea992409e4a70e02fb</code> (in the history of the built commit) |
+| Event commit | <code>82fc1b6502db3b56a4f0ca2d69df07bb6a407eb4</code> (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.23  |
+| epythet  | 0.2.26  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -2439,8 +2565,8 @@ Latest release: <a href="https://pypi.org/project/creek/0.1.38/">0.1.38</a>, the
 
 ```bash
 git clone https://github.com/i2mint/creek && cd creek
-git checkout 2e4c47e5861e216c698fc6ea992409e4a70e02fb
-pip install "epythet==0.2.23"
+git checkout 82fc1b6502db3b56a4f0ca2d69df07bb6a407eb4
+pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

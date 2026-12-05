@@ -1,0 +1,14 @@
+creek.chunking
+==============
+
+.. automodule:: creek.chunking
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      chunk_indices
+      fixed_step_chunker
+      simple_chunker
+   

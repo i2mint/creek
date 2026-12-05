@@ -68,6 +68,7 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l2 current"><a class="current reference internal" href="#">creek</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="creek.automatas.html">creek.automatas</a></li>
 <li class="toctree-l3"><a class="reference internal" href="creek.base.html">creek.base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="creek.chunking.html">creek.chunking</a></li>
 <li class="toctree-l3"><a class="reference internal" href="creek.infinite_sequence.html">creek.infinite_sequence</a></li>
 <li class="toctree-l3"><a class="reference internal" href="creek.labeling.html">creek.labeling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="creek.multi_streams.html">creek.multi_streams</a></li>
@@ -126,6 +127,7 @@ functions and classes of <code class="docutils literal notranslate"><span class=
 <li><p><code class="docutils literal notranslate"><span class="pre">InfiniteSeq,</span> <span class="pre">IndexedBuffer</span></code>: list-like views of unbounded streams (<code class="docutils literal notranslate"><span class="pre">creek.infinite_sequence</span></code>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">BufferStats,</span> <span class="pre">Segmenter</span></code>: rolling-window statistics and segmentation (<code class="docutils literal notranslate"><span class="pre">creek.tools</span></code>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">dynamically_index,</span> <span class="pre">filter_and_index_stream</span></code>: indexing streams (<code class="docutils literal notranslate"><span class="pre">creek.tools</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fixed_step_chunker,</span> <span class="pre">simple_chunker,</span> <span class="pre">chunk_indices</span></code>: fixed-size, fixed-step chunks (<code class="docutils literal notranslate"><span class="pre">creek.chunking</span></code>)</p></li>
 </ul>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">creek</span><span class="w"> </span><span class="kn">import</span> <span class="n">Creek</span>
 </span><span data-line="2"><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">Doubler</span><span class="p">(</span><span class="n">Creek</span><span class="p">):</span>
@@ -145,19 +147,22 @@ functions and classes of <code class="docutils literal notranslate"><span class=
 <tr class="row-even"><td><p><a class="reference internal" href="creek.base.html#module-creek.base" title="creek.base"><code class="xref py py-obj docutils literal notranslate"><span class="pre">base</span></code></a></p></td>
 <td><p>The <code class="docutils literal notranslate"><span class="pre">Creek</span></code> base class: a layer-able wrapper around a stream.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="creek.infinite_sequence.html#module-creek.infinite_sequence" title="creek.infinite_sequence"><code class="xref py py-obj docutils literal notranslate"><span class="pre">infinite_sequence</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="creek.chunking.html#module-creek.chunking" title="creek.chunking"><code class="xref py py-obj docutils literal notranslate"><span class="pre">chunking</span></code></a></p></td>
+<td><p>Fixed-size, fixed-step chunks of a stream: the shared chunkers.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="creek.infinite_sequence.html#module-creek.infinite_sequence" title="creek.infinite_sequence"><code class="xref py py-obj docutils literal notranslate"><span class="pre">infinite_sequence</span></code></a></p></td>
 <td><p>List-like read access to an unbounded stream, through a bounded buffer.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="creek.labeling.html#module-creek.labeling" title="creek.labeling"><code class="xref py py-obj docutils literal notranslate"><span class="pre">labeling</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="creek.labeling.html#module-creek.labeling" title="creek.labeling"><code class="xref py py-obj docutils literal notranslate"><span class="pre">labeling</span></code></a></p></td>
 <td><p>Tools to label/annotate stream elements</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="creek.multi_streams.html#module-creek.multi_streams" title="creek.multi_streams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">multi_streams</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="creek.multi_streams.html#module-creek.multi_streams" title="creek.multi_streams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">multi_streams</span></code></a></p></td>
 <td><p>Merge several sorted streams into one stream of <code class="docutils literal notranslate"><span class="pre">(stream_id,</span> <span class="pre">item)</span></code> pairs.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="creek.tools.html#module-creek.tools" title="creek.tools"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tools</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="creek.tools.html#module-creek.tools" title="creek.tools"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tools</span></code></a></p></td>
 <td><p>Tools to index, window and segment streams.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="creek.util.html#module-creek.util" title="creek.util"><code class="xref py py-obj docutils literal notranslate"><span class="pre">util</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="creek.util.html#module-creek.util" title="creek.util"><code class="xref py py-obj docutils literal notranslate"><span class="pre">util</span></code></a></p></td>
 <td><p>Iterator, cursor and function-composition utilities used across creek.</p></td>
 </tr>
 </tbody>

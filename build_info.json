@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-22T22:08:23Z",
+  "built_at": "2026-12-05T23:31:08Z",
   "package": {
     "name": "creek",
     "version": "0.1.38",
@@ -9,28 +9,28 @@
   },
   "git": {
     "available": true,
-    "commit": "2e4c47e5861e216c698fc6ea992409e4a70e02fb",
-    "short_commit": "2e4c47e",
+    "commit": "82fc1b6502db3b56a4f0ca2d69df07bb6a407eb4",
+    "short_commit": "82fc1b6",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/creek",
-    "commit_url": "https://github.com/i2mint/creek/commit/2e4c47e5861e216c698fc6ea992409e4a70e02fb",
+    "commit_url": "https://github.com/i2mint/creek/commit/82fc1b6502db3b56a4f0ca2d69df07bb6a407eb4",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/creek",
-    "sha": "2e4c47e5861e216c698fc6ea992409e4a70e02fb",
+    "sha": "82fc1b6502db3b56a4f0ca2d69df07bb6a407eb4",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "45075889291",
-    "run_url": "https://github.com/i2mint/creek/actions/runs/45075889291",
+    "run_id": "47582708858",
+    "run_url": "https://github.com/i2mint/creek/actions/runs/47582708858",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.23",
+    "epythet": "0.2.26",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -55,8 +55,8 @@
     "docs_dir": "docsrc"
   },
   "site": {
-    "modules_documented": 8,
-    "objects_documented": 105
+    "modules_documented": 9,
+    "objects_documented": 108
   },
   "pypi": {
     "checked": true,
@@ -64,7 +64,7 @@
     "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/creek && cd creek\ngit checkout 2e4c47e5861e216c698fc6ea992409e4a70e02fb\npip install \"epythet==0.2.23\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/creek && cd creek\ngit checkout 82fc1b6502db3b56a4f0ca2d69df07bb6a407eb4\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": true,

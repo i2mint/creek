@@ -2,7 +2,7 @@
 
 # About this build
 
-This documentation was built on **2026-11-22 22:08 UTC** from commit <a href="https://github.com/i2mint/creek/commit/2e4c47e5861e216c698fc6ea992409e4a70e02fb"><code>2e4c47e</code></a> on branch <code>master</code>, for **creek 0.1.38** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-05 23:31 UTC** from commit <a href="https://github.com/i2mint/creek/commit/82fc1b6502db3b56a4f0ca2d69df07bb6a407eb4"><code>82fc1b6</code></a> on branch <code>master</code>, for **creek 0.1.38** (from <code>pyproject.toml</code>).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -11,7 +11,7 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                                                                                                                                     |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/i2mint/creek/commit/2e4c47e5861e216c698fc6ea992409e4a70e02fb"><code>2e4c47e5861e216c698fc6ea992409e4a70e02fb</code></a> |
+| Commit              | <a href="https://github.com/i2mint/creek/commit/82fc1b6502db3b56a4f0ca2d69df07bb6a407eb4"><code>82fc1b6502db3b56a4f0ca2d69df07bb6a407eb4</code></a> |
 | Branch              | <code>master</code>                                                                                                                                 |
 | Tags at this commit | none                                                                                                                                                |
 | Working tree        | clean                                                                                                                                               |
@@ -22,15 +22,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>i2mint/creek</code>                                                                  |
-| Run          | <a href="https://github.com/i2mint/creek/actions/runs/45075889291">45075889291</a>         |
+| Run          | <a href="https://github.com/i2mint/creek/actions/runs/47582708858">47582708858</a>         |
 | Ref          | <code>refs/heads/master</code>                                                             |
-| Event commit | <code>2e4c47e5861e216c698fc6ea992409e4a70e02fb</code> (in the history of the built commit) |
+| Event commit | <code>82fc1b6502db3b56a4f0ca2d69df07bb6a407eb4</code> (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.23  |
+| epythet  | 0.2.26  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -55,8 +55,8 @@ Latest release: <a href="https://pypi.org/project/creek/0.1.38/">0.1.38</a>, the
 
 ```bash
 git clone https://github.com/i2mint/creek && cd creek
-git checkout 2e4c47e5861e216c698fc6ea992409e4a70e02fb
-pip install "epythet==0.2.23"
+git checkout 82fc1b6502db3b56a4f0ca2d69df07bb6a407eb4
+pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 
