@@ -61,7 +61,8 @@ def frame_signal(
     :param hop: Number of samples between the starts of consecutive frames.
     :param center: Pad so that frames are centred on multiples of ``hop``.
     :param pad_mode: The ``mode`` of ``numpy.pad`` used when ``center`` is true
-        (``"constant"`` pads with zeros; ``"reflect"``, ``"edge"``, ...).
+        (``"constant"`` pads with zeros; ``"reflect"``, ``"edge"``, ...). Ignored
+        when ``center`` is false.
 
     The result is a strided view: of ``x`` itself when ``center`` is false, of the
     padded copy otherwise. It is read-only, because frames share samples; ``copy()``
@@ -88,6 +89,11 @@ def frame_signal(
         ) from e
 
     x = np.asarray(x)
+    if x.ndim == 0:
+        raise ValueError(
+            "x should be 1-D: pass an array or a sequence, not a scalar or an "
+            "iterator (for iterators, see creek.chunking)"
+        )
     if x.ndim != 1:
         raise ValueError(
             f"x should be 1-D, got shape {x.shape}; frame one channel at a time"

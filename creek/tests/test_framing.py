@@ -1,5 +1,7 @@
 """Tests of ``creek.framing``."""
 
+import sys
+
 import pytest
 
 from creek import frame_count, frame_signal
@@ -53,6 +55,7 @@ def test_frames_are_read_only(center):
     [
         (np.zeros((2, 8)), 4, 2, "1-D"),
         (5, 4, 2, "1-D"),
+        ((i for i in range(8)), 4, 2, "creek.chunking"),
         ([], 4, 2, "too short"),
         ([1, 2, 3], 8, 2, "frame_length=8"),
         (np.arange(8), 0, 2, "frame_length"),
@@ -67,3 +70,10 @@ def test_bad_arguments_raise_informative_errors(x, frame_length, hop, message):
 
 def test_integral_floats_are_accepted():
     assert frame_signal(np.arange(8), 4.0, 2.0).shape == (5, 4)
+
+
+def test_without_numpy_counting_works_and_framing_says_what_to_install(monkeypatch):
+    monkeypatch.setitem(sys.modules, "numpy", None)
+    assert frame_count(16000, 400, 160) == 101
+    with pytest.raises(ImportError, match=r"creek\[numpy\]"):
+        frame_signal([1, 2, 3, 4], 2, 1)

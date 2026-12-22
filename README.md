@@ -116,6 +116,8 @@ Recipes:
 
 ```
 
+To cut a 1-D array (a waveform, say) into overlapping frames as a read-only view, use `frame_signal(x, frame_length, hop, center=True)` from `creek.framing`; `frame_count` gives the number of frames from the length alone. Framing needs numpy: `pip install "creek[numpy]"`.
+
 ## Beyond Creek
 
 - `InfiniteSeq` and `IndexedBuffer` (`creek.infinite_sequence`): list-like `s[i:j]` access to an unbounded stream, through a bounded buffer.
