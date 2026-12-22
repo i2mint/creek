@@ -72,6 +72,22 @@ def test_integral_floats_are_accepted():
     assert frame_signal(np.arange(8), 4.0, 2.0).shape == (5, 4)
 
 
+@pytest.mark.parametrize("cast", [np.float16, np.float32, np.float64, np.longdouble])
+def test_integral_numpy_floats_of_any_width_are_accepted(cast):
+    assert frame_signal(np.arange(8), cast(4), cast(2)).shape == (5, 4)
+    assert frame_count(cast(8), 4, 2) == 5
+
+
+@pytest.mark.parametrize(
+    "value",
+    [True, np.True_, np.array(True), np.float32(4.5), np.float32("nan")]
+    + [np.float16("inf"), float("nan"), float("inf")],
+)
+def test_booleans_and_non_integral_values_are_rejected(value):
+    with pytest.raises(ValueError, match="hop should be an integer"):
+        frame_count(8, 4, value)
+
+
 def test_without_numpy_counting_works_and_framing_says_what_to_install(monkeypatch):
     monkeypatch.setitem(sys.modules, "numpy", None)
     assert frame_count(16000, 400, 160) == 101
