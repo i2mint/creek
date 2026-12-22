@@ -24,7 +24,11 @@ text = "Apache-2.0"
 Homepage = "https://github.com/i2mint/creek"
 
 [project.optional-dependencies]
+numpy = [
+    "numpy>=1.20",
+]
 dev = [
+    "numpy>=1.20",
     "pytest>=7.0",
     "pytest-cov>=4.0",
     "ruff>=0.1.0",
@@ -84,6 +88,11 @@ doctest_optionflags = [
 
 [tool.wads.ci]
 project_name = ""
+
+[tool.wads.ci.install]
+extras = [
+    "numpy",
+]
 
 [tool.wads.ci.commands]
 pre_test = []
