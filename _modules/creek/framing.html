@@ -179,62 +179,64 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="51"><span class="p">):</span>
 </span><span data-line="52"><span class="w">    </span><span class="sd">"""Frames of the 1-D ``x``: a read-only ``(n_frames, frame_length)`` array.</span>
 </span><span data-line="53">
-</span><span data-line="54"><span class="sd">    Frame ``t`` starts at sample ``t * hop``. With ``center=True`` (the convention</span>
-</span><span data-line="55"><span class="sd">    of common STFT code) ``x`` is first padded by ``frame_length // 2`` on both</span>
-</span><span data-line="56"><span class="sd">    sides, so that sample ``t * hop`` sits at index ``frame_length // 2`` of frame</span>
-</span><span data-line="57"><span class="sd">    ``t``. Samples left over after the last whole frame are dropped.</span>
-</span><span data-line="58">
-</span><span data-line="59"><span class="sd">    :param x: A 1-D array, or anything ``numpy.asarray`` turns into one.</span>
-</span><span data-line="60"><span class="sd">    :param frame_length: Number of samples per frame.</span>
-</span><span data-line="61"><span class="sd">    :param hop: Number of samples between the starts of consecutive frames.</span>
-</span><span data-line="62"><span class="sd">    :param center: Pad so that frames are centred on multiples of ``hop``.</span>
-</span><span data-line="63"><span class="sd">    :param pad_mode: The ``mode`` of ``numpy.pad`` used when ``center`` is true</span>
-</span><span data-line="64"><span class="sd">        (``"constant"`` pads with zeros; ``"reflect"``, ``"edge"``, ...). Ignored</span>
-</span><span data-line="65"><span class="sd">        when ``center`` is false.</span>
-</span><span data-line="66">
-</span><span data-line="67"><span class="sd">    The result is a strided view: of ``x`` itself when ``center`` is false, of the</span>
-</span><span data-line="68"><span class="sd">    padded copy otherwise. It is read-only, because frames share samples; ``copy()``</span>
-</span><span data-line="69"><span class="sd">    it to modify it.</span>
-</span><span data-line="70">
-</span><span data-line="71"><span class="sd">    &gt;&gt;&gt; frames = frame_signal(range(5), 3, 2, pad_mode="edge")</span>
-</span><span data-line="72"><span class="sd">    &gt;&gt;&gt; frames</span>
-</span><span data-line="73"><span class="sd">    array([[0, 0, 1],</span>
-</span><span data-line="74"><span class="sd">           [1, 2, 3],</span>
-</span><span data-line="75"><span class="sd">           [3, 4, 4]])</span>
-</span><span data-line="76"><span class="sd">    &gt;&gt;&gt; frames.flags.writeable</span>
-</span><span data-line="77"><span class="sd">    False</span>
-</span><span data-line="78"><span class="sd">    &gt;&gt;&gt; frame_signal([1, 2], 4, 1, center=False)</span>
-</span><span data-line="79"><span class="sd">    Traceback (most recent call last):</span>
-</span><span data-line="80"><span class="sd">      ...</span>
-</span><span data-line="81"><span class="sd">    ValueError: signal too short for one frame: 2 samples, frame_length=4, center=False</span>
-</span><span data-line="82"><span class="sd">    """</span>
-</span><span data-line="83">    <span class="k">try</span><span class="p">:</span>
-</span><span data-line="84">        <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-</span><span data-line="85">        <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.lib.stride_tricks</span><span class="w"> </span><span class="kn">import</span> <span class="n">sliding_window_view</span>
-</span><span data-line="86">    <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-</span><span data-line="87">        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
-</span><span data-line="88">            <span class="s1">'frame_signal needs numpy &gt;= 1.20: pip install "creek[numpy]"'</span>
-</span><span data-line="89">        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
-</span><span data-line="90">
-</span><span data-line="91">    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-</span><span data-line="92">    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-</span><span data-line="93">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-</span><span data-line="94">            <span class="s2">"x should be 1-D: pass an array or a sequence, not a scalar or an "</span>
-</span><span data-line="95">            <span class="s2">"iterator (for iterators, see creek.chunking)"</span>
-</span><span data-line="96">        <span class="p">)</span>
-</span><span data-line="97">    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
-</span><span data-line="98">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-</span><span data-line="99">            <span class="sa">f</span><span class="s2">"x should be 1-D, got shape </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">; frame one channel at a time"</span>
-</span><span data-line="100">        <span class="p">)</span>
-</span><span data-line="101">    <span class="k">if</span> <span class="n">frame_count</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">frame_length</span><span class="p">,</span> <span class="n">hop</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="n">center</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-</span><span data-line="102">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-</span><span data-line="103">            <span class="sa">f</span><span class="s2">"signal too short for one frame: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">}</span><span class="s2"> samples, "</span>
-</span><span data-line="104">            <span class="sa">f</span><span class="s2">"frame_length=</span><span class="si">{</span><span class="n">frame_length</span><span class="si">}</span><span class="s2">, center=</span><span class="si">{</span><span class="n">center</span><span class="si">}</span><span class="s2">"</span>
-</span><span data-line="105">        <span class="p">)</span>
-</span><span data-line="106">    <span class="n">frame_length</span><span class="p">,</span> <span class="n">hop</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">frame_length</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">hop</span><span class="p">)</span>
-</span><span data-line="107">    <span class="k">if</span> <span class="n">center</span><span class="p">:</span>
-</span><span data-line="108">        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pad</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">frame_length</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">pad_mode</span><span class="p">)</span>
-</span><span data-line="109">    <span class="k">return</span> <span class="n">sliding_window_view</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">frame_length</span><span class="p">)[::</span><span class="n">hop</span><span class="p">]</span></div>
+</span><span data-line="54"><span class="sd">    With ``center=False``, frame ``t`` starts at sample ``t * hop``. With</span>
+</span><span data-line="55"><span class="sd">    ``center=True`` (the convention of common STFT code) ``x`` is first padded by</span>
+</span><span data-line="56"><span class="sd">    ``frame_length // 2`` on both sides, so that sample ``t * hop`` sits at index</span>
+</span><span data-line="57"><span class="sd">    ``frame_length // 2`` of frame ``t``. Samples left over after the last whole</span>
+</span><span data-line="58"><span class="sd">    frame are dropped.</span>
+</span><span data-line="59">
+</span><span data-line="60"><span class="sd">    :param x: A 1-D array, or anything ``numpy.asarray`` turns into one. The mask</span>
+</span><span data-line="61"><span class="sd">        of a masked array is dropped (use ``x.filled(...)`` to replace masked values).</span>
+</span><span data-line="62"><span class="sd">    :param frame_length: Number of samples per frame.</span>
+</span><span data-line="63"><span class="sd">    :param hop: Number of samples between the starts of consecutive frames.</span>
+</span><span data-line="64"><span class="sd">    :param center: Pad so that frames are centred on multiples of ``hop``.</span>
+</span><span data-line="65"><span class="sd">    :param pad_mode: The ``mode`` of ``numpy.pad`` used when ``center`` is true</span>
+</span><span data-line="66"><span class="sd">        (``"constant"`` pads with zeros; ``"reflect"``, ``"edge"``, ...). Ignored</span>
+</span><span data-line="67"><span class="sd">        when ``center`` is false.</span>
+</span><span data-line="68">
+</span><span data-line="69"><span class="sd">    The result is a strided view: of ``x`` itself when ``center`` is false, of the</span>
+</span><span data-line="70"><span class="sd">    padded copy otherwise. It is read-only, because frames share samples; ``copy()``</span>
+</span><span data-line="71"><span class="sd">    it to modify it.</span>
+</span><span data-line="72">
+</span><span data-line="73"><span class="sd">    &gt;&gt;&gt; frames = frame_signal(range(5), 3, 2, pad_mode="edge")</span>
+</span><span data-line="74"><span class="sd">    &gt;&gt;&gt; frames</span>
+</span><span data-line="75"><span class="sd">    array([[0, 0, 1],</span>
+</span><span data-line="76"><span class="sd">           [1, 2, 3],</span>
+</span><span data-line="77"><span class="sd">           [3, 4, 4]])</span>
+</span><span data-line="78"><span class="sd">    &gt;&gt;&gt; frames.flags.writeable</span>
+</span><span data-line="79"><span class="sd">    False</span>
+</span><span data-line="80"><span class="sd">    &gt;&gt;&gt; frame_signal([1, 2], 4, 1, center=False)</span>
+</span><span data-line="81"><span class="sd">    Traceback (most recent call last):</span>
+</span><span data-line="82"><span class="sd">      ...</span>
+</span><span data-line="83"><span class="sd">    ValueError: signal too short for one frame: 2 samples, frame_length=4, center=False</span>
+</span><span data-line="84"><span class="sd">    """</span>
+</span><span data-line="85">    <span class="k">try</span><span class="p">:</span>
+</span><span data-line="86">        <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span data-line="87">        <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.lib.stride_tricks</span><span class="w"> </span><span class="kn">import</span> <span class="n">sliding_window_view</span>
+</span><span data-line="88">    <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span data-line="89">        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
+</span><span data-line="90">            <span class="s1">'frame_signal needs numpy &gt;= 1.20: pip install "creek[numpy]"'</span>
+</span><span data-line="91">        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+</span><span data-line="92">
+</span><span data-line="93">    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span><span data-line="94">    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span data-line="95">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+</span><span data-line="96">            <span class="s2">"x should be 1-D: pass an array or a sequence, not a scalar or an "</span>
+</span><span data-line="97">            <span class="s2">"iterator (for iterators, see creek.chunking)"</span>
+</span><span data-line="98">        <span class="p">)</span>
+</span><span data-line="99">    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+</span><span data-line="100">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+</span><span data-line="101">            <span class="sa">f</span><span class="s2">"x should be 1-D, got shape </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">; frame one channel at a time"</span>
+</span><span data-line="102">        <span class="p">)</span>
+</span><span data-line="103">    <span class="k">if</span> <span class="n">frame_count</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">frame_length</span><span class="p">,</span> <span class="n">hop</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="n">center</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span data-line="104">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+</span><span data-line="105">            <span class="sa">f</span><span class="s2">"signal too short for one frame: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">}</span><span class="s2"> samples, "</span>
+</span><span data-line="106">            <span class="sa">f</span><span class="s2">"frame_length=</span><span class="si">{</span><span class="n">frame_length</span><span class="si">}</span><span class="s2">, center=</span><span class="si">{</span><span class="n">center</span><span class="si">}</span><span class="s2">"</span>
+</span><span data-line="107">        <span class="p">)</span>
+</span><span data-line="108">    <span class="n">frame_length</span><span class="p">,</span> <span class="n">hop</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">frame_length</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">hop</span><span class="p">)</span>
+</span><span data-line="109">    <span class="k">if</span> <span class="n">center</span><span class="p">:</span>
+</span><span data-line="110">        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pad</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">frame_length</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">pad_mode</span><span class="p">)</span>
+</span><span data-line="111">    <span class="k">return</span> <span class="n">sliding_window_view</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">frame_length</span><span class="p">)[::</span><span class="n">hop</span><span class="p">]</span></div>
 
 </span></pre></div>
         </article><button class="back-to-top" type="button">
@@ -263,7 +265,7 @@ data-aria-dark="Switch to auto color mode">
     </div>
   </div>
 </footer>
-      <script src="../../_static/documentation_options.js?v=f48ec9ae"></script>
+      <script src="../../_static/documentation_options.js?v=967b4925"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>

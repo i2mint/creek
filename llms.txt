@@ -16,7 +16,7 @@
 - [creek.multi_streams](_autosummary/creek.multi_streams.html.md): Merge several sorted streams into one stream of (stream_id, item) pairs.
 - [creek.tools](_autosummary/creek.tools.html.md): Tools to index, window and segment streams.
 - [creek.util](_autosummary/creek.util.html.md): Iterator, cursor and function-composition utilities used across creek.
-- [About this build](about-this-build.html.md): This documentation was built on 2026-12-22 06:03 UTC from commit 1faf745 on branch master, for creek...
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-22 21:39 UTC from commit 969b75c on branch master, for creek...
 
 ## Optional
 

@@ -188,14 +188,16 @@ with <code class="docutils literal notranslate"><span class="pre">center=True</s
 <dt class="sig sig-object py" id="creek.framing.frame_signal">
 <span class="sig-prename descclassname"><span class="pre">creek.framing.</span></span><span class="sig-name descname"><span class="pre">frame_signal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_length</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hop</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pad_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'constant'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/creek/framing.html#frame_signal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#creek.framing.frame_signal" title="Link to this definition">#</a></dt>
 <dd><p>Frames of the 1-D <code class="docutils literal notranslate"><span class="pre">x</span></code>: a read-only <code class="docutils literal notranslate"><span class="pre">(n_frames,</span> <span class="pre">frame_length)</span></code> array.</p>
-<p>Frame <code class="docutils literal notranslate"><span class="pre">t</span></code> starts at sample <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">*</span> <span class="pre">hop</span></code>. With <code class="docutils literal notranslate"><span class="pre">center=True</span></code> (the convention
-of common STFT code) <code class="docutils literal notranslate"><span class="pre">x</span></code> is first padded by <code class="docutils literal notranslate"><span class="pre">frame_length</span> <span class="pre">//</span> <span class="pre">2</span></code> on both
-sides, so that sample <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">*</span> <span class="pre">hop</span></code> sits at index <code class="docutils literal notranslate"><span class="pre">frame_length</span> <span class="pre">//</span> <span class="pre">2</span></code> of frame
-<code class="docutils literal notranslate"><span class="pre">t</span></code>. Samples left over after the last whole frame are dropped.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">center=False</span></code>, frame <code class="docutils literal notranslate"><span class="pre">t</span></code> starts at sample <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">*</span> <span class="pre">hop</span></code>. With
+<code class="docutils literal notranslate"><span class="pre">center=True</span></code> (the convention of common STFT code) <code class="docutils literal notranslate"><span class="pre">x</span></code> is first padded by
+<code class="docutils literal notranslate"><span class="pre">frame_length</span> <span class="pre">//</span> <span class="pre">2</span></code> on both sides, so that sample <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">*</span> <span class="pre">hop</span></code> sits at index
+<code class="docutils literal notranslate"><span class="pre">frame_length</span> <span class="pre">//</span> <span class="pre">2</span></code> of frame <code class="docutils literal notranslate"><span class="pre">t</span></code>. Samples left over after the last whole
+frame are dropped.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>x</strong> – A 1-D array, or anything <code class="docutils literal notranslate"><span class="pre">numpy.asarray</span></code> turns into one.</p></li>
+<li><p><strong>x</strong> – A 1-D array, or anything <code class="docutils literal notranslate"><span class="pre">numpy.asarray</span></code> turns into one. The mask
+of a masked array is dropped (use <code class="docutils literal notranslate"><span class="pre">x.filled(...)</span></code> to replace masked values).</p></li>
 <li><p><strong>frame_length</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Number of samples per frame.</p></li>
 <li><p><strong>hop</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Number of samples between the starts of consecutive frames.</p></li>
 <li><p><strong>center</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – Pad so that frames are centred on multiples of <code class="docutils literal notranslate"><span class="pre">hop</span></code>.</p></li>
@@ -265,7 +267,7 @@ it to modify it.</p>
     </div>
   </div>
 </footer>
-      <script src="../_static/documentation_options.js?v=f48ec9ae"></script>
+      <script src="../_static/documentation_options.js?v=967b4925"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

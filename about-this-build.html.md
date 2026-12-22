@@ -1,17 +1,15 @@
 # About this build
 
-This documentation was built on **2026-12-22 06:03 UTC** from commit 1faf745 on branch master, for **creek 0.1.39** (from pyproject.toml).
+This documentation was built on **2026-12-22 21:39 UTC** from commit 969b75c on branch master, for **creek 0.1.40** (from pyproject.toml).
 
-#### WARNING
-The documentation and the package may be misaligned:
-
-- The documented version (0.1.39) is behind the latest release on PyPI (0.1.40): `pip install creek` gives newer code than these docs describe.
+#### NOTE
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 1faf745da55dc6cbb475839f9ea4924ac704f3d2 |
+| Commit              | 969b75c9ed1d8ca6682b2959e97d697260f3be3a |
 | Branch              | master                                   |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -22,9 +20,9 @@ The documentation and the package may be misaligned:
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | i2mint/creek                                                                  |
-| Run          | 50986187798                                                                   |
+| Run          | 51176427658                                                                   |
 | Ref          | refs/heads/master                                                             |
-| Event commit | 1faf745da55dc6cbb475839f9ea4924ac704f3d2 (in the history of the built commit) |
+| Event commit | 969b75c9ed1d8ca6682b2959e97d697260f3be3a (in the history of the built commit) |
 
 ## Tools
 
@@ -49,13 +47,13 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: 0.1.40, newer than the documented version (0.1.39).
+Latest release: 0.1.40, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/creek && cd creek
-git checkout 1faf745da55dc6cbb475839f9ea4924ac704f3d2
+git checkout 969b75c9ed1d8ca6682b2959e97d697260f3be3a
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
