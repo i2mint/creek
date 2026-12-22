@@ -14,6 +14,8 @@
 [(0, 3), (2, 5), (4, 7)]
 """
 
+import math
+import numbers
 import operator
 from itertools import count, islice
 from typing import Iterable, Iterator, Optional
@@ -23,14 +25,21 @@ inf = float("inf")
 
 def _as_int(value, name: str) -> int:
     """``value`` as a plain int: ints and numpy integers, and integral floats (``9.0``)."""
-    if isinstance(value, bool):
-        raise ValueError(f"{name} should be an integer, got {value!r}")
-    try:
-        return operator.index(value)
-    except TypeError:
-        if isinstance(value, float) and value.is_integer():
-            return int(value)
-        raise ValueError(f"{name} should be an integer, got {value!r}") from None
+    # dtype kind "b" is how numpy booleans are told apart without importing numpy
+    is_bool = isinstance(value, bool) or (
+        getattr(getattr(value, "dtype", None), "kind", None) == "b"
+    )
+    if not is_bool:
+        try:
+            return operator.index(value)
+        except TypeError:
+            # floats of any width: np.float32 is a Real but not a float subclass
+            is_float = isinstance(value, numbers.Real) and not isinstance(
+                value, numbers.Rational
+            )
+            if is_float and math.isfinite(value) and int(value) == value:
+                return int(value)
+    raise ValueError(f"{name} should be an integer, got {value!r}")
 
 
 def _check_positive_int(value, name: str) -> int:

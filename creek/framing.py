@@ -51,12 +51,14 @@ def frame_signal(
 ):
     """Frames of the 1-D ``x``: a read-only ``(n_frames, frame_length)`` array.
 
-    Frame ``t`` starts at sample ``t * hop``. With ``center=True`` (the convention
-    of common STFT code) ``x`` is first padded by ``frame_length // 2`` on both
-    sides, so that sample ``t * hop`` sits at index ``frame_length // 2`` of frame
-    ``t``. Samples left over after the last whole frame are dropped.
+    With ``center=False``, frame ``t`` starts at sample ``t * hop``. With
+    ``center=True`` (the convention of common STFT code) ``x`` is first padded by
+    ``frame_length // 2`` on both sides, so that sample ``t * hop`` sits at index
+    ``frame_length // 2`` of frame ``t``. Samples left over after the last whole
+    frame are dropped.
 
-    :param x: A 1-D array, or anything ``numpy.asarray`` turns into one.
+    :param x: A 1-D array, or anything ``numpy.asarray`` turns into one. The mask
+        of a masked array is dropped (use ``x.filled(...)`` to replace masked values).
     :param frame_length: Number of samples per frame.
     :param hop: Number of samples between the starts of consecutive frames.
     :param center: Pad so that frames are centred on multiples of ``hop``.
