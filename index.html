@@ -69,6 +69,7 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/creek.automatas.html">creek.automatas</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/creek.base.html">creek.base</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/creek.chunking.html">creek.chunking</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/creek.framing.html">creek.framing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/creek.infinite_sequence.html">creek.infinite_sequence</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/creek.labeling.html">creek.labeling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="_autosummary/creek.multi_streams.html">creek.multi_streams</a></li>
@@ -228,6 +229,7 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="4">
 </span></pre></div>
 </div>
+<p>To cut a 1-D array (a waveform, say) into overlapping frames as a read-only view, use <code class="docutils literal notranslate"><span class="pre">frame_signal(x,</span> <span class="pre">frame_length,</span> <span class="pre">hop,</span> <span class="pre">center=True)</span></code> from <code class="docutils literal notranslate"><span class="pre">creek.framing</span></code>; <code class="docutils literal notranslate"><span class="pre">frame_count</span></code> gives the number of frames from the length alone. Framing needs numpy: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;creek[numpy]&quot;</span></code>.</p>
 </section>
 <section id="beyond-creek">
 <h2>Beyond Creek<a class="headerlink" href="#beyond-creek" title="Link to this heading">#</a></h2>
@@ -249,7 +251,7 @@ data-aria-dark="Switch to auto color mode">
 </section>
 </section>
 
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-05 23:31 UTC from <a href="https://github.com/i2mint/creek/commit/82fc1b6502db3b56a4f0ca2d69df07bb6a407eb4">82fc1b6</a> (master) · creek 0.1.38 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-22 06:03 UTC from <a href="https://github.com/i2mint/creek/commit/1faf745da55dc6cbb475839f9ea4924ac704f3d2">1faf745</a> (master) · creek 0.1.39 · <a href="about-this-build.html">about this build</a></p>
         </article><button class="back-to-top" type="button">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
     <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
@@ -284,7 +286,7 @@ data-aria-dark="Switch to auto color mode">
     </div>
   </div>
 </footer>
-      <script src="_static/documentation_options.js?v=50f64db7"></script>
+      <script src="_static/documentation_options.js?v=f48ec9ae"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>

@@ -13,6 +13,7 @@
    automatas
    base
    chunking
+   framing
    infinite_sequence
    labeling
    multi_streams

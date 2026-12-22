@@ -1,0 +1,13 @@
+creek.framing
+=============
+
+.. automodule:: creek.framing
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      frame_count
+      frame_signal
+   

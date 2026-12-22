@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-05T23:31:08Z",
+  "built_at": "2026-12-22T06:03:00Z",
   "package": {
     "name": "creek",
-    "version": "0.1.38",
+    "version": "0.1.39",
     "display_name": "creek",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "82fc1b6502db3b56a4f0ca2d69df07bb6a407eb4",
-    "short_commit": "82fc1b6",
+    "commit": "1faf745da55dc6cbb475839f9ea4924ac704f3d2",
+    "short_commit": "1faf745",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/creek",
-    "commit_url": "https://github.com/i2mint/creek/commit/82fc1b6502db3b56a4f0ca2d69df07bb6a407eb4",
+    "commit_url": "https://github.com/i2mint/creek/commit/1faf745da55dc6cbb475839f9ea4924ac704f3d2",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/creek",
-    "sha": "82fc1b6502db3b56a4f0ca2d69df07bb6a407eb4",
+    "sha": "1faf745da55dc6cbb475839f9ea4924ac704f3d2",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "47582708858",
-    "run_url": "https://github.com/i2mint/creek/actions/runs/47582708858",
+    "run_id": "50986187798",
+    "run_url": "https://github.com/i2mint/creek/actions/runs/50986187798",
     "server_url": "https://github.com"
   },
   "tools": {
@@ -55,19 +55,21 @@
     "docs_dir": "docsrc"
   },
   "site": {
-    "modules_documented": 9,
-    "objects_documented": 108
+    "modules_documented": 10,
+    "objects_documented": 110
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.38",
-    "relation": "same",
+    "latest": "0.1.40",
+    "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/creek && cd creek\ngit checkout 82fc1b6502db3b56a4f0ca2d69df07bb6a407eb4\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/creek && cd creek\ngit checkout 1faf745da55dc6cbb475839f9ea4924ac704f3d2\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": true,
-    "notes": []
+    "aligned": false,
+    "notes": [
+      "The documented version (0.1.39) is behind the latest release on PyPI (0.1.40): `pip install creek` gives newer code than these docs describe."
+    ]
   }
 }

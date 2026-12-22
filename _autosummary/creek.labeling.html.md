@@ -130,7 +130,7 @@ ListLabeledElement(42)
 >>> assert x.labels == ['forty-two', 'number']
 ```
 
-#### *static* add_new_label(self, object,)
+#### *static* add_new_label(self, object, `/`)
 
 Append object to the end of the list.
 

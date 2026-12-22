@@ -507,7 +507,7 @@ The default `stats_buffer_callback` of `Segmenter`; partialize `cond` and
 '3 is not even!'
 ```
 
-### creek.tools.segment_indices(items, intervals, , key=None)
+### creek.tools.segment_indices(items, intervals, `*`, key=None)
 
 Group `items` by the `(bt, tt)` interval that contains their index.
 

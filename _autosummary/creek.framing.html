@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="jade" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>creek.framing - creek</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="creek.infinite_sequence" href="creek.infinite_sequence.html" /><link rel="prev" title="creek.chunking" href="creek.chunking.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d88b86f9" />
+    <link rel="stylesheet" type="text/css" href="../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="creek.framing"/>
+    <meta name="twitter:card" content="summary"/>
+  
+<link rel="alternate" type="text/markdown" href="creek.framing.html.md">
+<link rel="describedby" href="../llms.txt" type="text/markdown">
+</head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../index.html">
+      
+      
+      <strong>creek</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/i2mint/creek" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="0"><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../api.html">API reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="creek.html">creek</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="creek.automatas.html">creek.automatas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="creek.base.html">creek.base</a></li>
+<li class="toctree-l3"><a class="reference internal" href="creek.chunking.html">creek.chunking</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">creek.framing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="creek.infinite_sequence.html">creek.infinite_sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="creek.labeling.html">creek.labeling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="creek.multi_streams.html">creek.multi_streams</a></li>
+<li class="toctree-l3"><a class="reference internal" href="creek.tools.html">creek.tools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="creek.util.html">creek.util</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#creek.framing.frame_count"><code class="docutils literal notranslate"><span class="pre">frame_count()</span></code></a></li>
+<li><a class="reference internal" href="#creek.framing.frame_signal"><code class="docutils literal notranslate"><span class="pre">frame_signal()</span></code></a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../index.html"><span itemprop="name">creek</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../api.html"><span itemprop="name">API reference</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="2" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="creek.html"><span itemprop="name">creek</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="3" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">creek.framing</strong>
+        <meta itemprop="position" content="4" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue dark-code" role="main">
+          <section id="module-creek.framing">
+<span id="creek-framing"></span><h1>creek.framing<a class="headerlink" href="#module-creek.framing" title="Link to this heading">#</a></h1>
+<p>Cut a 1-D array (a waveform, say) into overlapping frames, as a read-only view.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">frame_signal</span></code>: <code class="docutils literal notranslate"><span class="pre">(n_frames,</span> <span class="pre">frame_length)</span></code> frames, one every <code class="docutils literal notranslate"><span class="pre">hop</span></code> samples;
+with <code class="docutils literal notranslate"><span class="pre">center=True</span></code> frame <code class="docutils literal notranslate"><span class="pre">t</span></code> is centred on sample <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">*</span> <span class="pre">hop</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">frame_count</span></code>: how many frames that gives, from the signal’s length alone.</p></li>
+</ul>
+<p>For an iterable or a stream, without centring, see <code class="docutils literal notranslate"><span class="pre">creek.chunking</span></code>.</p>
+<p>Needs numpy, which creek does not install: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;creek[numpy]&quot;</span></code>.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">&gt;&gt;&gt; </span><span class="n">frame_signal</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span><span data-line="2"><span class="go">array([[0, 1, 2, 3],</span>
+</span><span data-line="3"><span class="go">       [2, 3, 4, 5]])</span>
+</span><span data-line="4"><span class="gp">&gt;&gt;&gt; </span><span class="n">frame_signal</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+</span><span data-line="5"><span class="go">array([[0, 0, 1, 2],</span>
+</span><span data-line="6"><span class="go">       [1, 2, 3, 4],</span>
+</span><span data-line="7"><span class="go">       [3, 4, 0, 0]])</span>
+</span></pre></div>
+</div>
+<p class="rubric">Functions</p>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#creek.framing.frame_count" title="creek.framing.frame_count"><code class="xref py py-obj docutils literal notranslate"><span class="pre">frame_count</span></code></a>(signal_length, frame_length, hop, *)</p></td>
+<td><p>The number of frames <code class="docutils literal notranslate"><span class="pre">frame_signal</span></code> cuts from <code class="docutils literal notranslate"><span class="pre">signal_length</span></code> samples.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#creek.framing.frame_signal" title="creek.framing.frame_signal"><code class="xref py py-obj docutils literal notranslate"><span class="pre">frame_signal</span></code></a>(x, frame_length, hop, *[, ...])</p></td>
+<td><p>Frames of the 1-D <code class="docutils literal notranslate"><span class="pre">x</span></code>: a read-only <code class="docutils literal notranslate"><span class="pre">(n_frames,</span> <span class="pre">frame_length)</span></code> array.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="creek.framing.frame_count">
+<span class="sig-prename descclassname"><span class="pre">creek.framing.</span></span><span class="sig-name descname"><span class="pre">frame_count</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal_length</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_length</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hop</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/creek/framing.html#frame_count"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#creek.framing.frame_count" title="Link to this definition">#</a></dt>
+<dd><p>The number of frames <code class="docutils literal notranslate"><span class="pre">frame_signal</span></code> cuts from <code class="docutils literal notranslate"><span class="pre">signal_length</span></code> samples.</p>
+<p>0 if the signal is empty, or too short to hold one frame (after the padding of
+<code class="docutils literal notranslate"><span class="pre">frame_length</span> <span class="pre">//</span> <span class="pre">2</span></code> samples on each side, when <code class="docutils literal notranslate"><span class="pre">center</span></code> is true).</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">&gt;&gt;&gt; </span><span class="n">frame_count</span><span class="p">(</span><span class="mi">16000</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">160</span><span class="p">)</span>
+</span><span data-line="2"><span class="go">101</span>
+</span><span data-line="3"><span class="gp">&gt;&gt;&gt; </span><span class="n">frame_count</span><span class="p">(</span><span class="mi">16000</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span><span data-line="4"><span class="go">98</span>
+</span><span data-line="5"><span class="gp">&gt;&gt;&gt; </span><span class="n">frame_count</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span><span data-line="6"><span class="go">0</span>
+</span></pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="creek.framing.frame_signal">
+<span class="sig-prename descclassname"><span class="pre">creek.framing.</span></span><span class="sig-name descname"><span class="pre">frame_signal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_length</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hop</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pad_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'constant'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/creek/framing.html#frame_signal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#creek.framing.frame_signal" title="Link to this definition">#</a></dt>
+<dd><p>Frames of the 1-D <code class="docutils literal notranslate"><span class="pre">x</span></code>: a read-only <code class="docutils literal notranslate"><span class="pre">(n_frames,</span> <span class="pre">frame_length)</span></code> array.</p>
+<p>Frame <code class="docutils literal notranslate"><span class="pre">t</span></code> starts at sample <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">*</span> <span class="pre">hop</span></code>. With <code class="docutils literal notranslate"><span class="pre">center=True</span></code> (the convention
+of common STFT code) <code class="docutils literal notranslate"><span class="pre">x</span></code> is first padded by <code class="docutils literal notranslate"><span class="pre">frame_length</span> <span class="pre">//</span> <span class="pre">2</span></code> on both
+sides, so that sample <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">*</span> <span class="pre">hop</span></code> sits at index <code class="docutils literal notranslate"><span class="pre">frame_length</span> <span class="pre">//</span> <span class="pre">2</span></code> of frame
+<code class="docutils literal notranslate"><span class="pre">t</span></code>. Samples left over after the last whole frame are dropped.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> – A 1-D array, or anything <code class="docutils literal notranslate"><span class="pre">numpy.asarray</span></code> turns into one.</p></li>
+<li><p><strong>frame_length</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Number of samples per frame.</p></li>
+<li><p><strong>hop</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Number of samples between the starts of consecutive frames.</p></li>
+<li><p><strong>center</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – Pad so that frames are centred on multiples of <code class="docutils literal notranslate"><span class="pre">hop</span></code>.</p></li>
+<li><p><strong>pad_mode</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – The <code class="docutils literal notranslate"><span class="pre">mode</span></code> of <code class="docutils literal notranslate"><span class="pre">numpy.pad</span></code> used when <code class="docutils literal notranslate"><span class="pre">center</span></code> is true
+(<code class="docutils literal notranslate"><span class="pre">&quot;constant&quot;</span></code> pads with zeros; <code class="docutils literal notranslate"><span class="pre">&quot;reflect&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;edge&quot;</span></code>, …). Ignored
+when <code class="docutils literal notranslate"><span class="pre">center</span></code> is false.</p></li>
+</ul>
+</dd>
+</dl>
+<p>The result is a strided view: of <code class="docutils literal notranslate"><span class="pre">x</span></code> itself when <code class="docutils literal notranslate"><span class="pre">center</span></code> is false, of the
+padded copy otherwise. It is read-only, because frames share samples; <code class="docutils literal notranslate"><span class="pre">copy()</span></code>
+it to modify it.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">&gt;&gt;&gt; </span><span class="n">frames</span> <span class="o">=</span> <span class="n">frame_signal</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">pad_mode</span><span class="o">=</span><span class="s2">"edge"</span><span class="p">)</span>
+</span><span data-line="2"><span class="gp">&gt;&gt;&gt; </span><span class="n">frames</span>
+</span><span data-line="3"><span class="go">array([[0, 0, 1],</span>
+</span><span data-line="4"><span class="go">       [1, 2, 3],</span>
+</span><span data-line="5"><span class="go">       [3, 4, 4]])</span>
+</span><span data-line="6"><span class="gp">&gt;&gt;&gt; </span><span class="n">frames</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">writeable</span>
+</span><span data-line="7"><span class="go">False</span>
+</span><span data-line="8"><span class="gp">&gt;&gt;&gt; </span><span class="n">frame_signal</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span><span data-line="9"><span class="gt">Traceback (most recent call last):</span>
+</span><span data-line="10"><span class="w">  </span><span class="c">...</span>
+</span><span data-line="11"><span class="gr">ValueError</span>: <span class="n">signal too short for one frame: 2 samples, frame_length=4, center=False</span>
+</span></pre></div>
+</div>
+</dd></dl>
+
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="creek.chunking.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">creek.chunking</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="creek.infinite_sequence.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">creek.infinite_sequence</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright">
+  <p>
+    Made with
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/i2mint/creek" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../_static/documentation_options.js?v=f48ec9ae"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=fd10adb8"></script>
+      <script src="../_static/shibuya.js?v=50760d75"></script></body>
+</html>
