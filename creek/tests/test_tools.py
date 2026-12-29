@@ -180,6 +180,20 @@ class TestSegmentOverlaps:
         assert (5, 8) in result
         assert (7, 10, 'partially after, but overlaps top') in result
 
+    def test_segment_containing_the_query_overlaps(self):
+        """A segment with one end on each side of the query overlaps it."""
+        assert segment_overlaps((1, 10), query_bt=4, query_tt=8)
+        assert segment_overlaps((4, 8), query_bt=4, query_tt=8)
+        assert segment_overlaps((3, 8, 'data'), query_bt=4, query_tt=8)
+
+    def test_zero_length_segments(self):
+        """A point segment overlaps when it lies in the half-open query."""
+        overlaps = partial(segment_overlaps, query_bt=4, query_tt=8)
+        assert [s for s in [(3, 3), (4, 4), (6, 6), (8, 8)] if overlaps(s)] == [
+            (4, 4),
+            (6, 6),
+        ]
+
     def test_no_overlaps(self):
         """Test with segments that don't overlap."""
         overlaps = partial(segment_overlaps, query_bt=10, query_tt=20)
