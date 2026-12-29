@@ -385,20 +385,20 @@ def segment_overlaps(bt_tt_segment, query_bt, query_tt):
     ...     (4, 5, 'totally', 'inside'),  # <- note this tuple has 4 elements
     ...     (5, 8),  # <- note this tuple has only the minimum (2) elements,
     ...     (7, 10, 'partially after, but overlaps top'),
+    ...     (1, 10, 'contains the query'),
     ...     (8, 11, 'completely after (strict upper bound)'),
     ...     (100, 101, 'completely after (obviously)')
     ... ]))  # doctest: +NORMALIZE_WHITESPACE
     [(3, 6, 'partially before, but overlaps bottom'),
     (4, 5, 'totally', 'inside'),
     (5, 8),
-    (7, 10, 'partially after, but overlaps top')]
+    (7, 10, 'partially after, but overlaps top'),
+    (1, 10, 'contains the query')]
     """
     bt, tt, *segment = bt_tt_segment
-    return (
-        query_bt < tt <= query_tt  # the top part of segment intersects
-        or query_bt <= bt < query_tt  # the bottom part of the segment intersects
-        # If it's both, the interval is entirely inside the query
-    )
+    if bt == tt:  # a point: inside the half-open query interval or not
+        return query_bt <= bt < query_tt
+    return bt < query_tt and query_bt < tt
 
 
 def segment_indices(
