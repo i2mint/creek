@@ -543,20 +543,20 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="385"><span class="sd">    ...     (4, 5, 'totally', 'inside'),  # &lt;- note this tuple has 4 elements</span>
 </span><span data-line="386"><span class="sd">    ...     (5, 8),  # &lt;- note this tuple has only the minimum (2) elements,</span>
 </span><span data-line="387"><span class="sd">    ...     (7, 10, 'partially after, but overlaps top'),</span>
-</span><span data-line="388"><span class="sd">    ...     (8, 11, 'completely after (strict upper bound)'),</span>
-</span><span data-line="389"><span class="sd">    ...     (100, 101, 'completely after (obviously)')</span>
-</span><span data-line="390"><span class="sd">    ... ]))  # doctest: +NORMALIZE_WHITESPACE</span>
-</span><span data-line="391"><span class="sd">    [(3, 6, 'partially before, but overlaps bottom'),</span>
-</span><span data-line="392"><span class="sd">    (4, 5, 'totally', 'inside'),</span>
-</span><span data-line="393"><span class="sd">    (5, 8),</span>
-</span><span data-line="394"><span class="sd">    (7, 10, 'partially after, but overlaps top')]</span>
-</span><span data-line="395"><span class="sd">    """</span>
-</span><span data-line="396">    <span class="n">bt</span><span class="p">,</span> <span class="n">tt</span><span class="p">,</span> <span class="o">*</span><span class="n">segment</span> <span class="o">=</span> <span class="n">bt_tt_segment</span>
-</span><span data-line="397">    <span class="k">return</span> <span class="p">(</span>
-</span><span data-line="398">        <span class="n">query_bt</span> <span class="o">&lt;</span> <span class="n">tt</span> <span class="o">&lt;=</span> <span class="n">query_tt</span>  <span class="c1"># the top part of segment intersects</span>
-</span><span data-line="399">        <span class="ow">or</span> <span class="n">query_bt</span> <span class="o">&lt;=</span> <span class="n">bt</span> <span class="o">&lt;</span> <span class="n">query_tt</span>  <span class="c1"># the bottom part of the segment intersects</span>
-</span><span data-line="400">        <span class="c1"># If it's both, the interval is entirely inside the query</span>
-</span><span data-line="401">    <span class="p">)</span></div>
+</span><span data-line="388"><span class="sd">    ...     (1, 10, 'contains the query'),</span>
+</span><span data-line="389"><span class="sd">    ...     (8, 11, 'completely after (strict upper bound)'),</span>
+</span><span data-line="390"><span class="sd">    ...     (100, 101, 'completely after (obviously)')</span>
+</span><span data-line="391"><span class="sd">    ... ]))  # doctest: +NORMALIZE_WHITESPACE</span>
+</span><span data-line="392"><span class="sd">    [(3, 6, 'partially before, but overlaps bottom'),</span>
+</span><span data-line="393"><span class="sd">    (4, 5, 'totally', 'inside'),</span>
+</span><span data-line="394"><span class="sd">    (5, 8),</span>
+</span><span data-line="395"><span class="sd">    (7, 10, 'partially after, but overlaps top'),</span>
+</span><span data-line="396"><span class="sd">    (1, 10, 'contains the query')]</span>
+</span><span data-line="397"><span class="sd">    """</span>
+</span><span data-line="398">    <span class="n">bt</span><span class="p">,</span> <span class="n">tt</span><span class="p">,</span> <span class="o">*</span><span class="n">segment</span> <span class="o">=</span> <span class="n">bt_tt_segment</span>
+</span><span data-line="399">    <span class="k">if</span> <span class="n">bt</span> <span class="o">==</span> <span class="n">tt</span><span class="p">:</span>  <span class="c1"># a point: inside the half-open query interval or not</span>
+</span><span data-line="400">        <span class="k">return</span> <span class="n">query_bt</span> <span class="o">&lt;=</span> <span class="n">bt</span> <span class="o">&lt;</span> <span class="n">query_tt</span>
+</span><span data-line="401">    <span class="k">return</span> <span class="n">bt</span> <span class="o">&lt;</span> <span class="n">query_tt</span> <span class="ow">and</span> <span class="n">query_bt</span> <span class="o">&lt;</span> <span class="n">tt</span></div>
 
 </span><span data-line="402">
 </span><span data-line="403">
@@ -845,7 +845,7 @@ data-aria-dark="Switch to auto color mode">
     </div>
   </div>
 </footer>
-      <script src="../../_static/documentation_options.js?v=967b4925"></script>
+      <script src="../../_static/documentation_options.js?v=3203cd3c"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>

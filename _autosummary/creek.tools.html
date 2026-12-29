@@ -778,13 +778,15 @@ more elements (the actual segment data).</p>
 </span><span data-line="8"><span class="gp">... </span>    <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="s1">'totally'</span><span class="p">,</span> <span class="s1">'inside'</span><span class="p">),</span>  <span class="c1"># &lt;- note this tuple has 4 elements</span>
 </span><span data-line="9"><span class="gp">... </span>    <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>  <span class="c1"># &lt;- note this tuple has only the minimum (2) elements,</span>
 </span><span data-line="10"><span class="gp">... </span>    <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'partially after, but overlaps top'</span><span class="p">),</span>
-</span><span data-line="11"><span class="gp">... </span>    <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="s1">'completely after (strict upper bound)'</span><span class="p">),</span>
-</span><span data-line="12"><span class="gp">... </span>    <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">101</span><span class="p">,</span> <span class="s1">'completely after (obviously)'</span><span class="p">)</span>
-</span><span data-line="13"><span class="gp">... </span><span class="p">]))</span>
-</span><span data-line="14"><span class="go">[(3, 6, 'partially before, but overlaps bottom'),</span>
-</span><span data-line="15"><span class="go">(4, 5, 'totally', 'inside'),</span>
-</span><span data-line="16"><span class="go">(5, 8),</span>
-</span><span data-line="17"><span class="go">(7, 10, 'partially after, but overlaps top')]</span>
+</span><span data-line="11"><span class="gp">... </span>    <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'contains the query'</span><span class="p">),</span>
+</span><span data-line="12"><span class="gp">... </span>    <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="s1">'completely after (strict upper bound)'</span><span class="p">),</span>
+</span><span data-line="13"><span class="gp">... </span>    <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">101</span><span class="p">,</span> <span class="s1">'completely after (obviously)'</span><span class="p">)</span>
+</span><span data-line="14"><span class="gp">... </span><span class="p">]))</span>
+</span><span data-line="15"><span class="go">[(3, 6, 'partially before, but overlaps bottom'),</span>
+</span><span data-line="16"><span class="go">(4, 5, 'totally', 'inside'),</span>
+</span><span data-line="17"><span class="go">(5, 8),</span>
+</span><span data-line="18"><span class="go">(7, 10, 'partially after, but overlaps top'),</span>
+</span><span data-line="19"><span class="go">(1, 10, 'contains the query')]</span>
 </span></pre></div>
 </div>
 </dd></dl>
@@ -843,7 +845,7 @@ more elements (the actual segment data).</p>
     </div>
   </div>
 </footer>
-      <script src="../_static/documentation_options.js?v=967b4925"></script>
+      <script src="../_static/documentation_options.js?v=3203cd3c"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

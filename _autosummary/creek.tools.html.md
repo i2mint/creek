@@ -560,13 +560,15 @@ This function is made to be curried, as shown in the following example:
 ...     (4, 5, 'totally', 'inside'),  # <- note this tuple has 4 elements
 ...     (5, 8),  # <- note this tuple has only the minimum (2) elements,
 ...     (7, 10, 'partially after, but overlaps top'),
+...     (1, 10, 'contains the query'),
 ...     (8, 11, 'completely after (strict upper bound)'),
 ...     (100, 101, 'completely after (obviously)')
 ... ]))
 [(3, 6, 'partially before, but overlaps bottom'),
 (4, 5, 'totally', 'inside'),
 (5, 8),
-(7, 10, 'partially after, but overlaps top')]
+(7, 10, 'partially after, but overlaps top'),
+(1, 10, 'contains the query')]
 ```
 
 ### creek.tools.size_increments(current_idx, obj, size_func=<built-in function len>)

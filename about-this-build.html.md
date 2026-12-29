@@ -1,15 +1,17 @@
 # About this build
 
-This documentation was built on **2026-12-22 21:39 UTC** from commit 969b75c on branch master, for **creek 0.1.40** (from pyproject.toml).
+This documentation was built on **2026-12-29 19:04 UTC** from commit ed82f84 on branch master, for **creek 0.1.41** (from pyproject.toml).
 
-#### NOTE
-Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
+#### WARNING
+The documentation and the package may be misaligned:
+
+- The documented version (0.1.41) is behind the latest release on PyPI (0.1.42): `pip install creek` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 969b75c9ed1d8ca6682b2959e97d697260f3be3a |
+| Commit              | ed82f8428a6ad6d2e356fd86aec624adc47824a6 |
 | Branch              | master                                   |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -20,15 +22,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | i2mint/creek                                                                  |
-| Run          | 51176427658                                                                   |
+| Run          | 52592103793                                                                   |
 | Ref          | refs/heads/master                                                             |
-| Event commit | 969b75c9ed1d8ca6682b2959e97d697260f3be3a (in the history of the built commit) |
+| Event commit | ed82f8428a6ad6d2e356fd86aec624adc47824a6 (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.26  |
+| epythet  | 0.2.36  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -47,14 +49,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: 0.1.40, the same as the documented version.
+Latest release: 0.1.42, newer than the documented version (0.1.41).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/creek && cd creek
-git checkout 969b75c9ed1d8ca6682b2959e97d697260f3be3a
-pip install "epythet==0.2.26"
+git checkout ed82f8428a6ad6d2e356fd86aec624adc47824a6
+pip install "epythet==0.2.36"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

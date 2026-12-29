@@ -1,4 +1,4 @@
-> built 2026-12-22 21:39 UTC from 969b75c (master) · creek 0.1.40. Details: build_info.json
+> built 2026-12-29 19:04 UTC from ed82f84 (master) · creek 0.1.41. Details: build_info.json
 
 # index.html.md
 
@@ -2171,13 +2171,15 @@ This function is made to be curried, as shown in the following example:
 ...     (4, 5, 'totally', 'inside'),  # <- note this tuple has 4 elements
 ...     (5, 8),  # <- note this tuple has only the minimum (2) elements,
 ...     (7, 10, 'partially after, but overlaps top'),
+...     (1, 10, 'contains the query'),
 ...     (8, 11, 'completely after (strict upper bound)'),
 ...     (100, 101, 'completely after (obviously)')
 ... ]))
 [(3, 6, 'partially before, but overlaps bottom'),
 (4, 5, 'totally', 'inside'),
 (5, 8),
-(7, 10, 'partially after, but overlaps top')]
+(7, 10, 'partially after, but overlaps top'),
+(1, 10, 'contains the query')]
 ```
 
 ### creek.tools.size_increments(current_idx, obj, size_func=<built-in function len>)
@@ -2601,16 +2603,18 @@ You can use sentinels too
 
 # About this build
 
-This documentation was built on **2026-12-22 21:39 UTC** from commit 969b75c on branch master, for **creek 0.1.40** (from pyproject.toml).
+This documentation was built on **2026-12-29 19:04 UTC** from commit ed82f84 on branch master, for **creek 0.1.41** (from pyproject.toml).
 
-#### NOTE
-Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
+#### WARNING
+The documentation and the package may be misaligned:
+
+- The documented version (0.1.41) is behind the latest release on PyPI (0.1.42): `pip install creek` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 969b75c9ed1d8ca6682b2959e97d697260f3be3a |
+| Commit              | ed82f8428a6ad6d2e356fd86aec624adc47824a6 |
 | Branch              | master                                   |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -2621,15 +2625,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | i2mint/creek                                                                  |
-| Run          | 51176427658                                                                   |
+| Run          | 52592103793                                                                   |
 | Ref          | refs/heads/master                                                             |
-| Event commit | 969b75c9ed1d8ca6682b2959e97d697260f3be3a (in the history of the built commit) |
+| Event commit | ed82f8428a6ad6d2e356fd86aec624adc47824a6 (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.26  |
+| epythet  | 0.2.36  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -2648,14 +2652,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: 0.1.40, the same as the documented version.
+Latest release: 0.1.42, newer than the documented version (0.1.41).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/creek && cd creek
-git checkout 969b75c9ed1d8ca6682b2959e97d697260f3be3a
-pip install "epythet==0.2.26"
+git checkout ed82f8428a6ad6d2e356fd86aec624adc47824a6
+pip install "epythet==0.2.36"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 
